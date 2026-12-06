@@ -1,0 +1,50 @@
+{
+    "openapi": "3.2.0",
+    "info": {
+        "title": "Seny Gateway",
+        "description": "Seny Gateway - API Documentation",
+        "contact": {
+            "email": "[EMAIL_ADDRESS]"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0.0"
+    },
+    "externalDocs": {
+        "description": "Find out more about Swagger",
+        "url": "https://swagger.io"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:3000/",
+            "description": "Local Server"
+        }
+    ],
+    "tags": [],
+    "paths": {},
+    "components": {
+        "schemas": {},
+        "requestBodies": {},
+        "securitySchemes": {
+            "petstore_auth": {
+                "type": "oauth2",
+                "flows": {
+                    "implicit": {
+                        "authorizationUrl": "https://petstore3.swagger.io/oauth/authorize",
+                        "scopes": {
+                            "write:pets": "modify pets in your account",
+                            "read:pets": "read your pets"
+                        }
+                    }
+                }
+            },
+            "api_key": {
+                "type": "apiKey",
+                "name": "api_key",
+                "in": "header"
+            }
+        }
+    }
+}

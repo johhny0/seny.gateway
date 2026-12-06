@@ -7,6 +7,12 @@
     "useDefineForClassFields": true,
     "module": "commonjs",
     "rootDir": "./src",
+    "baseUrl": "./",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
     "typeRoots": [
       "./node_modules/@types"
     ],
