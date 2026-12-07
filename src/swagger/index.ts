@@ -1,4 +1,3 @@
-import { Express } from 'express';
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import swaggerDocument from './swagger.json';
@@ -10,12 +9,15 @@ const swaggerUrls = serversJson.map(server => {
 });
 
 async function mergeSwagger() {
+    console.log("mergeSwagger");
+
     const swaggerMerge: any = { ...swaggerDocument };
 
     for (const url of swaggerUrls) {
         try {
             const response = await fetch(url);
             if (!response.ok) continue;
+
             const data: any = await response.json();
 
             if (data.tags) {
@@ -35,16 +37,15 @@ async function mergeSwagger() {
 }
 
 export async function buildSwagger() {
+    console.log("buildSwagger");
+
     const mergedSwagger = await mergeSwagger();
     const options: swaggerJsdoc.Options = {
         definition: mergedSwagger,
         apis: ['./src/routes.ts'],
     };
 
-    return swaggerJsdoc(options);
-}
+    const swaggerSpec = swaggerJsdoc(options);
 
-export async function setupSwagger(app: Express) {
-    const swaggerSpec = await buildSwagger();
-    app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+    return swaggerUi.setup(swaggerSpec)
 }

@@ -5,11 +5,34 @@ import fs from "fs";
 import { validationResult } from "express-validator";
 import httpProxy from "express-http-proxy";
 
+export interface ServerStatus {
+    name: string;
+    status: string;
+}
+
 export class ServerService {
     servers: Server[] = serversJson;
 
     getAll = (_: Request, res: Response) => {
         return res.json(this.servers)
+    }
+
+    private async pingServer(server: Server, timeoutMs = 2000): Promise<ServerStatus> {
+        try {
+            const response = await fetch(server.url, {
+                signal: AbortSignal.timeout(timeoutMs),
+            });
+
+            await response.body?.cancel();
+
+            return { name: server.name, status: "online" };
+        } catch {
+            return { name: server.name, status: "offline" };
+        }
+    }
+
+    checkServersStatus = async (): Promise<ServerStatus[]> => {
+        return Promise.all(this.servers.map((server) => this.pingServer(server)));
     }
 
     loadServers(router: Router) {
