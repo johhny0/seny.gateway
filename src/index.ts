@@ -1,6 +1,6 @@
 import { EnvConfig } from "./envConfig";
 import { ExpressService } from "./api/expressService";
-import routes from "./routes";
+import buildRoutes from "./routes";
 
 //https://www.npmjs.com/package/http-proxy-middleware
 
@@ -15,7 +15,7 @@ async function main() {
     const expressService = new ExpressService()
     const app = expressService.config(config);
 
-    app.use(routes);
+    app.use(await buildRoutes());
 
     app.listen(config.port, () => {
         console.log(`🔥 ${config.applicationName}. Server running at: ${config.host}:${config.port}`)
